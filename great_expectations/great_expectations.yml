@@ -1,0 +1,30 @@
+config_version: 3.0
+plugins_directory: plugins/
+datasources:
+  pharma_pg:
+    class_name: SqlAlchemyDatasource
+    execution_engine:
+      class_name: SqlAlchemyExecutionEngine
+      connection_string: ${DATABASE_URL}
+    data_connectors:
+      default_runtime_data_connector_name:
+        class_name: RuntimeDataConnector
+        batch_identifiers:
+          - default_identifier_name
+
+stores:
+  expectations_store:
+    class_name: ExpectationsStore
+    store_backend:
+      class_name: InMemoryStoreBackend
+
+checkpoints_store_name: checkpoint_store
+validation_operators:
+  action_list_operator:
+    class_name: ActionListValidationOperator
+    action_list: []
+
+checkpoint_store:
+  class_name: InMemoryStoreBackend
+
+data_docs_sites: {}

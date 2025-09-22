@@ -1,0 +1,6 @@
+version: 2
+sources:
+  - name: staging
+    schema: stg
+    tables:
+      - name: stg_sales_raw

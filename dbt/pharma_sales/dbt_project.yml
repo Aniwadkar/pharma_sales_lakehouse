@@ -1,0 +1,23 @@
+name: 'pharma_sales'
+version: '1.0.0'
+config-version: 2
+
+profile: 'pharma_sales'
+
+# Handle surrogate key null values
+vars:
+  surrogate_key_treat_nulls_as_empty_strings: true
+
+models:
+  pharma_sales:
+    +materialized: view
+    staging:
+      +schema: staging
+    marts:
+      +schema: marts
+      dims:
+        +materialized: table
+      facts:
+        +materialized: table
+      gold:
+        +materialized: table

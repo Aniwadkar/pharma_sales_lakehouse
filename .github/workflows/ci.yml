@@ -1,0 +1,38 @@
+name: ci
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    env:
+      PG_HOST: ${{ secrets.PG_HOST }}
+      PG_PORT: ${{ secrets.PG_PORT }}
+      PG_USER: ${{ secrets.PG_USER }}
+      PG_PASSWORD: ${{ secrets.PG_PASSWORD }}
+      PG_DATABASE: ${{ secrets.PG_DATABASE }}
+      DBT_TARGET: dev
+      DBT_SCHEMA: staging
+      DATABASE_URL: postgresql+psycopg2://${{ secrets.PG_USER }}:${{ secrets.PG_PASSWORD }}@${{ secrets.PG_HOST }}:${{ secrets.PG_PORT }}/${{ secrets.PG_DATABASE }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run dbt
+        working-directory: dbt/pharma_sales
+        run: |
+          dbt deps
+          dbt run --profiles-dir .
+          dbt test --profiles-dir .
+      - name: Run Great Expectations
+        run: |
+          python -c "import great_expectations as ge; c=ge.DataContext(context_root_dir='great_expectations'); r=c.run_checkpoint(checkpoint_name='stg_sales_raw_checkpoint'); import sys; sys.exit(0 if r['success'] else 1)"

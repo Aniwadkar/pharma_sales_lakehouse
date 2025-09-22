@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: dim_product
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+  - name: dim_customer
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_id
+        tests: [unique, not_null]

@@ -1,0 +1,30 @@
+services:
+  pharma-postgres:
+    image: postgres:15
+    container_name: pharma-postgres
+    environment:
+      POSTGRES_USER: ${PG_USER:-postgres}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-postgres}
+      POSTGRES_DB: ${PG_DATABASE:-pharma}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pharma_pgdata:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - pharma-postgres
+    restart: unless-stopped
+
+volumes:
+  pharma_pgdata:
+  pgadmin_data:

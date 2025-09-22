@@ -1,0 +1,11 @@
+{
+  "expectation_suite_name": "stg_sales_raw",
+  "expectations": [
+    {"expectation_type": "expect_column_values_to_not_be_null", "kwargs": {"column": "product_name"}},
+    {"expectation_type": "expect_column_values_to_not_be_null", "kwargs": {"column": "sales"}},
+    {"expectation_type": "expect_column_values_to_be_between", "kwargs": {"column": "sales", "min_value": 0, "mostly": 0.99}},
+    {"expectation_type": "expect_column_values_to_be_between", "kwargs": {"column": "quantity", "min_value": 0, "mostly": 0.99}},
+    {"expectation_type": "expect_column_values_to_be_in_set", "kwargs": {"column": "year", "value_set": [2018,2019,2020,2021,2022,2023,2024,2025], "mostly": 0.98}}
+  ],
+  "meta": {}
+}
